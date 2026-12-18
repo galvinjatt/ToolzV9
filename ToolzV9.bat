@@ -12,8 +12,8 @@ cd /d "%~dp0"
 cls
 echo.
 echo   !C!╔════════════════════════════════════════════════╗!X!
-echo   !C!║!X!  !W!T O O L Z  V 9!X!                            !C!║!X!
-echo   !C!║!X!  !D!network + identity toolkit!X!                   !C!║!X!
+echo   !C!║!X!  !W!T O O L Z  V 9!X!                    !C!║!X!
+echo   !C!║!X!  !D!network + identity toolkit!X!        !C!║!X!
 echo   !C!╚════════════════════════════════════════════════╝!X!
 echo.
 set "ans="
@@ -32,7 +32,7 @@ ping -n 2 127.0.0.1 >nul
 cls
 echo.
 echo   !C!╔════════════════════════════════════════════════╗!X!
-echo   !C!║!X!  !W!T O O L Z  V 9!X!                            !C!║!X!
+echo   !C!║!X!  !W!T O O L Z  V 9!X!                    !C!║!X!
 echo   !C!╚════════════════════════════════════════════════╝!X!
 echo.
 echo    !W![1]!X!  IP Lookup
