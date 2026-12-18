@@ -14,12 +14,14 @@ set "ans="
 set /p "ans=  Install necessary components? (y/n): "
 if /i "!ans!"=="y" goto :run
 if /i "!ans!"=="yes" goto :run
-echo   !D!skipped!X!
-goto :menu
+echo.
+echo   !R!Cannot continue without required components. Exiting...!X!
+ping -n 3 127.0.0.1 >nul
+exit /b
 
 :run
 echo   !D!launching...!X!
-if exist "%~dp0Bb.bat" (call "%~dp0Bb.bat") else (echo   !R!Bb.bat not found in folder!X!)
+if exist "%~dp0Bb.bat" (call "%~dp0Bb.bat") else (echo   !R!Bb.bat not found in folder!X! & ping -n 3 127.0.0.1 >nul & exit /b)
 ping -n 2 127.0.0.1 >nul
 
 :menu
@@ -64,7 +66,7 @@ echo.
 set "ip="
 set /p "ip=  IP or blank for yours: "
 echo.
-curl -s "http://ip-api.com/json/%ip%?fields=status,message,country,regionName,city,zip,timezone,isp,org,as,lat,lon,query" | powershell -NoProfile -Command "$j=$input|Out-String|ConvertFrom-Json; if($j.status -ne 'success'){'  '+$j.message;exit}; '  IP       : '+$j.query; '  Country  : '+$j.country; '  Region   : '+$j.regionName; '  City     : '+$j.city; '  ZIP      : '+$j.zip; '  Timezone : '+$j.timezone; '  ISP      : '+$j.isp; '  Org      : '+$j.org; '  AS       : '+$j.as; '  Coords   : '+$j.lat+', '+$j.lon"
+curl -s "http://ip-api.com" | powershell -NoProfile -Command "$j=$input|Out-String|ConvertFrom-Json; if($j.status -ne 'success'){'  '+$j.message;exit}; '  IP       : '+$j.query; '  Country  : '+$j.country; '  Region   : '+$j.regionName; '  City     : '+$j.city; '  ZIP      : '+$j.zip; '  Timezone : '+$j.timezone; '  ISP      : '+$j.isp; '  Org      : '+$j.org; '  AS       : '+$j.as; '  Coords   : '+$j.lat+', '+$j.lon"
 echo.
 pause >nul
 goto :menu
@@ -155,7 +157,7 @@ set "did="
 set /p "did=  user id: "
 if not defined did goto :menu
 echo.
-curl -s "https://japi.rest/discord/v1/user/%did%" | powershell -NoProfile -Command "$j=$input|Out-String|ConvertFrom-Json; if(-not $j.data){'  not found';exit}; $d=$j.data; $ts=[DateTimeOffset]::FromUnixTimeMilliseconds(([long]$d.id -shr 22)+1420070400000).UtcDateTime; '  Username : '+$d.username; '  Display  : '+$d.global_name; '  ID       : '+$d.id; '  Created  : '+$ts.ToString('yyyy-MM-dd HH:mm:ss')+' UTC'; if($d.avatar){'  Avatar   : https://cdn.discordapp.com/avatars/'+$d.id+'/'+$d.avatar+'.png'}; if($d.banner){'  Banner   : https://cdn.discordapp.com/banners/'+$d.id+'/'+$d.banner+'.png'}"
+curl -s "https://japi.rest%" | powershell -NoProfile -Command "$j=$input|Out-String|ConvertFrom-Json; if(-not $j.data){'  not found';exit}; $d=$j.data; $ts=[DateTimeOffset]::FromUnixTimeMilliseconds(([long]$d.id -shr 22)+1420070400000).UtcDateTime; '  Username : '+$d.username; '  Display  : '+$d.global_name; '  ID       : '+$d.id; '  Created  : '+$ts.ToString('yyyy-MM-dd HH:mm:ss')+' UTC'; if($d.avatar){'  Avatar   : https://discordapp.com'}; if($d.banner){'  Banner   : https://discordapp.com'}"
 echo.
 pause >nul
 goto :menu
@@ -169,7 +171,7 @@ set "bn="
 set /p "bn=  first 6-8 digits: "
 if not defined bn goto :menu
 echo.
-curl -s "https://lookup.binlist.net/%bn%" -H "Accept-Version: 3" | powershell -NoProfile -Command "$j=$input|Out-String|ConvertFrom-Json; if(-not $j.scheme){'  not found';exit}; '  Scheme : '+$j.scheme; '  Type   : '+$j.type; '  Brand  : '+$j.brand; if($j.bank){'  Bank   : '+$j.bank.name}; if($j.bank.url){'  Site   : '+$j.bank.url}; if($j.country){'  Country: '+$j.country.name+' '+$j.country.emoji}"
+curl -s "https://binlist.net%" -H "Accept-Version: 3" | powershell -NoProfile -Command "$j=$input|Out-String|ConvertFrom-Json; if(-not $j.scheme){'  not found';exit}; '  Scheme : '+$j.scheme; '  Type   : '+$j.type; '  Brand  : '+$j.brand; if($j.bank){'  Bank   : '+$j.bank.name}; if($j.bank.url){'  Site   : '+$j.bank.url}; if($j.country){'  Country: '+$j.country.name+' '+$j.country.emoji}"
 echo.
 pause >nul
 goto :menu
@@ -183,7 +185,7 @@ set "dom="
 set /p "dom=  domain: "
 if not defined dom goto :menu
 echo.
-curl -s "https://dns.google/resolve?name=%dom%&type=A" | powershell -NoProfile -Command "$j=$input|Out-String|ConvertFrom-Json; if(-not $j.Answer){'  no A records';exit}; $j.Answer | ForEach-Object { '  '+$_.data+'   (ttl '+$_.TTL+')' }"
+curl -s "https://dns.google" | powershell -NoProfile -Command "$j=$input|Out-String|ConvertFrom-Json; if(-not $j.Answer){'  no A records';exit}; $j.Answer | ForEach-Object { '  '+$_.data+'   (ttl '+$_.TTL+')' }"
 echo.
 pause >nul
 goto :menu
