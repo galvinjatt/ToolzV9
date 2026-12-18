@@ -8,14 +8,8 @@ set "R=!E![91m" & set "D=!E![90m" & set "W=!E![97m" & set "X=!E![0m"
 title ToolzV9
 cd /d "%~dp0"
 
-:banner
 cls
-echo.
-echo   !C!╔════════════════════════════════════════════════╗!X!
-echo   !C!║!X!  !W!T O O L Z  V 9!X!                    !C!║!X!
-echo   !C!║!X!  !D!network + identity toolkit!X!        !C!║!X!
-echo   !C!╚════════════════════════════════════════════════╝!X!
-echo.
+call :hdr
 set "ans="
 set /p "ans=  Install necessary components? (y/n): "
 if /i "!ans!"=="y" goto :run
@@ -30,11 +24,7 @@ ping -n 2 127.0.0.1 >nul
 
 :menu
 cls
-echo.
-echo   !C!╔════════════════════════════════════════════════╗!X!
-echo   !C!║!X!  !W!T O O L Z  V 9!X!                    !C!║!X!
-echo   !C!╚════════════════════════════════════════════════╝!X!
-echo.
+call :hdr
 echo    !W![1]!X!  IP Lookup
 echo    !W![2]!X!  Phone Lookup
 echo    !W![3]!X!  Discord ID Lookup
@@ -52,9 +42,23 @@ if "!m!"=="5" goto :dns
 if "!m!"=="0" exit /b
 goto :menu
 
+:hdr
+set "sp=                                                  "
+set "l1=  T O O L Z  V 9!sp!"
+set "l1=!l1:~0,46!"
+set "l2=  network + identity toolkit!sp!"
+set "l2=!l2:~0,46!"
+echo.
+echo   !C!╔════════════════════════════════════════════════╗!X!
+echo   !C!║!X! !W!!l1!!X! !C!║!X!
+echo   !C!║!X! !D!!l2!!X! !C!║!X!
+echo   !C!╚════════════════════════════════════════════════╝!X!
+echo.
+exit /b
+
 :ip
 cls
-echo.
+call :hdr
 echo   !C!IP LOOKUP!X!  !D!via ip-api.com!X!
 echo.
 set "ip="
@@ -67,7 +71,7 @@ goto :menu
 
 :ph
 cls
-echo.
+call :hdr
 echo   !C!PHONE LOOKUP!X!  !D!offline dial-code resolve!X!
 echo.
 set "num="
@@ -132,10 +136,6 @@ if "!cc!"=="93" set "cn=Afghanistan"
 if "!cc!"=="94" set "cn=Sri Lanka"
 if "!cc!"=="95" set "cn=Myanmar"
 if "!cc!"=="98" set "cn=Iran"
-set "nat=!num:~%cc:~0,1%!"
-set /a skip=0
-call :len cc
-set /a nat=0
 set "n=!num:~2!"
 if "!cc:~1,1!"=="" set "n=!num:~1!"
 echo   Country  : !cn!
@@ -148,7 +148,7 @@ goto :menu
 
 :dsc
 cls
-echo.
+call :hdr
 echo   !C!DISCORD ID LOOKUP!X!  !D!via japi.rest!X!
 echo.
 set "did="
@@ -162,7 +162,7 @@ goto :menu
 
 :bin
 cls
-echo.
+call :hdr
 echo   !C!BIN LOOKUP!X!  !D!via binlist.net!X!
 echo.
 set "bn="
@@ -176,7 +176,7 @@ goto :menu
 
 :dns
 cls
-echo.
+call :hdr
 echo   !C!DNS LOOKUP!X!  !D!via dns.google!X!
 echo.
 set "dom="
@@ -187,10 +187,3 @@ curl -s "https://dns.google/resolve?name=%dom%&type=A" | powershell -NoProfile -
 echo.
 pause >nul
 goto :menu
-
-:len
-set "s=!%~1!"
-set /a l=0
-:lenl
-if defined s (set "s=!s:~1!" & set /a l+=1 & goto :lenl)
-exit /b
