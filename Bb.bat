@@ -1,1 +1,0 @@
-echo NIGGER IT WORKED
